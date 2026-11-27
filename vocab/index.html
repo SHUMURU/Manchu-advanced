@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>词表篇 · 满语进阶自学</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.dataset.fs=localStorage.getItem('adv-fs')||'2';</script>
+</head><body class="">
+<header class="top"><a class="brand" href="../index.html"><span class="bm" lang="mnc">ᠮᠠᠨᠵᡠ</span><span>满语进阶自学</span></a>
+<nav class="nav"><a href="../index.html">首页</a><a href="../dialogue/index.html">对话篇</a><a href="../archive/index.html">档案篇</a><a href="../vocab/index.html" aria-current=page>词表篇</a><a href="../grammar.html">语法速查</a></nav></header>
+<main><h1>词表篇</h1>
+<div class="intro">按主题分类的词表，共 <b>7465</b> 条。可以用<b>穆麟德转写</b>（不打附加符号也行：<b>š</b> 可打 s / sh / x，<b>ū</b> 可打 u / v）或<b>汉字</b>搜索；默认按词头匹配（每个词的开头），勾选“包含”可以查词中间。点主题按钮只看这一类。</div>
+<div class="vs"><input id="q" type="search" placeholder="搜索：hafan / 官 / cai / 茶 …" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label class="hint"><input type="checkbox" id="mid"> 包含（不只词头）</label> <span id="cnt" class="hint"></span></div>
+<div class="chips" id="chips"></div>
+<p class="hint" id="tdesc"></p>
+<div id="list"></div>
+<p style="text-align:center"><button id="more" class="morebtn">显示更多</button></p>
+<h2>说明</h2>
+<p class="srcnote">1–8 类词条来自《满汉类书》（1700），“类书5-12”就是原书卷五第12条，释义是原书的清初汉语（如“日耳”是日晕）。转写里原书的 ou 统一改写成 oo。“课文词”来自本站各课的词注，“对3 档8”表示对话篇第3课、档案篇第8课。【待核】是原书整理者存疑或本稿没有把握的条目。</p></main>
+<footer class="foot"><p>个人学习用 · 只用清代原典（已进入公有领域）和本稿自拟/自译内容 · <a href="../sources.html">资料来源与许可</a></p></footer>
+<div class="tools" id="tools"><button data-act="fs-">A−</button><button data-act="fs+">A＋</button><button data-t="mnc" title="满文">ᠮ</button><button data-t="gl" title="逐词">词</button><button data-t="zh" title="译文">译</button><button data-act="top">↑</button></div>
+<script src="../assets/js/mnc.js"></script><script src="../assets/js/app.js"></script><script src="data.js"></script><script>
+(function(){
+var V=window.VOCAB,D=V.data,T={},cur='',q=document.getElementById('q'),list=document.getElementById('list'),more=document.getElementById('more'),mid=document.getElementById('mid'),cnt=document.getElementById('cnt'),shown=0,res=[];
+V.themes.forEach(function(t){T[t.k]=t});
+function fold(s){return s.toLowerCase().replace(/sh|x/g,'s').replace(/uu|v/g,'u').replace(/š/g,'s').replace(/ū/g,'u').replace(/ž/g,'z').replace(/['’`]/g,'');}
+D.forEach(function(e){e.f=fold(e[0]);});
+var chips=document.getElementById('chips');
+function chip(k,t){var b=document.createElement('button');b.textContent=t;b.dataset.k=k;chips.appendChild(b);}
+chip('','全部');V.themes.forEach(function(t){chip(t.k,t.t+' '+D.filter(function(e){return e[2]===t.k}).length)});
+chips.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;cur=b.dataset.k;localStorage.setItem('adv-vt',cur);run();});
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function run(){
+  [].forEach.call(chips.children,function(b){b.classList.toggle('on',b.dataset.k===cur)});
+  document.getElementById('tdesc').textContent=cur?T[cur].d:'';
+  var s=q.value.trim(),han=/[\u3400-\u9fff]/.test(s),f=fold(s),m=mid.checked;
+  res=D.filter(function(e){
+    if(cur&&e[2]!==cur)return false; if(!s)return true;
+    if(han) return e[1].indexOf(s)>=0;
+    if(m) return e.f.indexOf(f)>=0;
+    return e.f.indexOf(f)===0||e.f.indexOf(' '+f)>=0||e.f.indexOf('-'+f)>=0;
+  });
+  if(s&&!han) res.sort(function(a,b){return (a.f.indexOf(f)===0?0:1)-(b.f.indexOf(f)===0?0:1)||a.f.length-b.f.length});
+  cnt.textContent='共 '+res.length+' 条';
+  list.innerHTML='';shown=0;show();
+}
+function show(){
+  var h='';res.slice(shown,shown+60).forEach(function(e){
+    h+='<div class="ve"><span class="mnc mc" lang="mnc" data-lat="'+esc(e[0])+'"></span><div><div class="vl">'+esc(e[0])+(e[5]?' <span class="tag q">待核</span>':'')+'</div><div class="vz">'+esc(e[1])+'</div><div class="vm">'+esc(T[e[2]].t)+(e[3]?' · '+esc(e[3]):'')+' · '+esc(e[4])+'</div></div></div>';
+  });
+  var d=document.createElement('div');d.innerHTML=h;while(d.firstChild)list.appendChild(d.firstChild);
+  shown+=60;more.style.display=shown<res.length?'':'none';ADV.renderMnc(list);
+}
+more.onclick=show;var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,150)});mid.onchange=run;
+cur=localStorage.getItem('adv-vt')||'';if(cur&&!T[cur])cur='';
+var u=new URLSearchParams(location.search);if(u.get('q'))q.value=u.get('q');if(u.get('t')!==null&&T[u.get('t')])cur=u.get('t');
+run();
+})();</script>
+</body></html>

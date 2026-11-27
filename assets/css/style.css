@@ -1,0 +1,93 @@
+/* 满语进阶自学 · 大字号、手机优先 */
+@font-face{font-family:"ADV Manchu";src:url(../fonts/NotoSansMongolian-Regular.woff2) format("woff2");font-display:swap}
+:root{--bg:#f7f3ea;--paper:#fffdf7;--ink:#24211c;--ink2:#5b554b;--line:#e4dccb;--acc:#8c3b2a;--acc2:#b5523a;--blue:#2f5d7c;--soft:#f1e8d6;--gold:#c99a2e}
+html[data-fs="1"]{font-size:17px}html[data-fs="2"]{font-size:19px}html[data-fs="3"]{font-size:21px}html[data-fs="4"]{font-size:23px}html[data-fs="5"]{font-size:26px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--ink);line-height:1.75;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:6px 14px 90px}
+a{color:var(--acc2)}
+h1{font-size:1.55rem;line-height:1.35;margin:.5em 0 .3em}
+h1 .no{display:block;font-size:.8rem;color:var(--acc2);letter-spacing:.1em}
+h2{font-size:1.25rem;margin:1.6em 0 .5em;padding-left:.55em;border-left:6px solid var(--acc2)}
+h3{font-size:1.08rem;margin:1em 0 .3em;color:var(--acc)}
+.top{position:sticky;top:0;z-index:30;background:rgba(247,243,234,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.brand{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem}
+.brand .bm{font-family:"ADV Manchu","Noto Sans Mongolian";writing-mode:vertical-lr;font-size:.8rem;line-height:1;color:var(--acc2)}
+.nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:2px;-webkit-overflow-scrolling:touch;max-width:100%}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:5px 10px;border-radius:999px;font-size:.85rem}
+.nav a[aria-current=page]{background:var(--acc2);color:#fff}
+.foot{text-align:center;color:var(--ink2);font-size:.78rem;padding:20px 12px 80px;border-top:1px solid var(--line)}
+.crumb{font-size:.85rem;color:var(--ink2);margin:.6em 0 0}
+.meta{color:var(--ink2);font-size:.88rem}
+.lv{background:var(--soft);border-radius:6px;padding:1px 8px;color:var(--acc)}
+.intro,.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin:10px 0}
+.box h2{margin-top:.2em}
+.hint{font-size:.82rem;color:var(--ink2)}
+/* 满文：竖写，从上到下，列从左到右 */
+.mnc{font-family:"ADV Manchu","Noto Sans Mongolian",serif;writing-mode:vertical-lr;-webkit-writing-mode:vertical-lr;text-orientation:sideways;line-height:1.6;letter-spacing:0;font-size:1.35rem}
+.mline{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 6px;margin:6px 0}
+.mline .mnc{display:block;height:10em;max-height:10em;white-space:normal;color:#2b211a}
+html.no-mnc .mline,html.no-mnc .mc{display:none}
+.sent{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin:12px 0;box-shadow:0 2px 6px rgba(80,60,30,.05)}
+.sh{display:flex;gap:8px;align-items:center}
+.sn{font-size:.75rem;color:#fff;background:var(--blue);border-radius:6px;padding:0 7px}
+.spk{font-size:.8rem;color:var(--acc);border:1px solid var(--acc2);border-radius:6px;padding:0 6px}
+.lat{font-size:1.18rem;line-height:1.6;margin:.35em 0;font-weight:600;color:#1d2b3a;font-family:"Charter","Georgia","Times New Roman",serif;letter-spacing:.01em;word-spacing:.08em}
+.zh{margin:.3em 0;font-size:1.02rem}
+html.no-zh .zh{filter:blur(6px);background:#eee;border-radius:6px}
+html.no-zh .zh:active{filter:none}
+.gl{display:flex;flex-wrap:wrap;gap:4px 6px;margin:.5em 0}
+.gl .w{display:inline-flex;flex-direction:column;background:#f6efe1;border-radius:7px;padding:2px 7px;line-height:1.3}
+.gl .w i{font-style:normal;font-family:"Charter","Georgia",serif;font-size:.92rem;color:#1d2b3a}
+.gl .w small{font-size:.72rem;color:var(--ink2)}
+html.no-gl .gl{display:none}
+.note{font-size:.88rem;color:#4a4237;background:#fbf7ee;border-left:3px solid var(--gold);padding:5px 9px;margin:.5em 0 0;border-radius:0 8px 8px 0}
+.gram{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px 14px 10px;margin:10px 0}
+.gram b,.intro b,.note b{font-family:"Charter","Georgia",serif;color:#1d2b3a}
+.ja{color:#3d5a4c;font-size:.9rem}
+table{border-collapse:collapse;width:100%}
+.wt td,.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 6px;vertical-align:middle;font-size:.95rem}
+.tbl th{background:var(--soft);text-align:left;font-size:.85rem}
+.wt .mc{width:2.6em;text-align:center}.wt .mc .mnc{font-size:1.25rem;max-height:7em}
+.wt .lw,.tbl .lw{font-family:"Charter","Georgia",serif;font-weight:600;color:#1d2b3a}
+.tblwrap{overflow-x:auto}
+.srcnote{font-size:.86rem;color:var(--ink2)}
+.pn{display:flex;justify-content:space-between;margin:24px 0}
+.pn a{background:var(--acc2);color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px}
+ol.lessons{list-style:none;padding:0}
+ol.lessons a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;text-decoration:none;color:var(--ink)}
+ol.lessons .no{color:var(--acc2);font-size:.8rem;margin-right:.5em}
+ol.lessons small{display:block;color:var(--ink2);font-size:.8rem}
+.tools{position:fixed;right:8px;bottom:10px;z-index:40;display:flex;gap:5px;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.tools button{font:inherit;font-size:.85rem;min-width:2.3em;height:2.3em;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.tools button.off{background:#ddd;color:#888;text-decoration:line-through}
+.tools button[data-t=mnc]{font-family:"ADV Manchu","Noto Sans Mongolian"}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink)}
+.card b{font-size:1.1rem;color:var(--acc)}
+/* 词表 */
+.vs{position:sticky;top:44px;z-index:20;background:var(--bg);padding:8px 0}
+.vs input[type=search]{width:100%;font-size:1.1rem;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;gap:6px;margin:8px 0}
+.chips button{white-space:nowrap;flex:none;font:inherit;font-size:.85rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px}
+.chips button.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.ve{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:7px 0}
+.ve .mnc{font-size:1.35rem;max-height:8em;flex:none}
+.ve .vl{font-family:"Charter","Georgia",serif;font-weight:700;font-size:1.12rem;color:#1d2b3a}
+.ve .vz{font-size:1rem}
+.ve .vm{font-size:.75rem;color:var(--ink2)}
+.tag{display:inline-block;font-size:.7rem;border-radius:5px;padding:0 5px;margin-left:4px;background:var(--soft);color:var(--acc)}
+.tag.q{background:#fde8e0;color:#a33}
+.doc{background:#fffef9;border:2px solid #d8c9a6;border-radius:6px;padding:10px 12px;font-family:"Charter","Georgia",serif}
+.doc .ln{display:block}
+.doc .red{color:#b3261e;font-style:italic}
+.card .mnc{font-size:1.2rem;float:right;max-height:5em;color:var(--acc2)}
+.card small{color:var(--ink2);font-size:.82rem}
+.howto li{margin:.4em 0}
+.morebtn{font:inherit;border:1px solid var(--acc2);background:#fff;color:var(--acc2);border-radius:999px;padding:6px 18px}
+.ve .mc{min-width:1.6em}
+html.no-mnc .ve .mc{display:none}
+.vs label{display:inline-flex;align-items:center;gap:4px;margin-top:4px}.vs label input{width:1.1em;height:1.1em}
+.mf{font-family:"ADV Manchu","Noto Sans Mongolian"}
