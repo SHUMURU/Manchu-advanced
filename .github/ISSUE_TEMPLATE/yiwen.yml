@@ -1,0 +1,36 @@
+name: 译文商榷
+description: 汉译不准，或有更好的译法
+title: "【译文】"
+body:
+  - type: input
+    id: location
+    attributes:
+      label: 位置
+      description: 哪一篇、哪一课、第几句（网页上每句左上角有编号）
+      placeholder: 例：档案篇 第13课 13-4句
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: 现在的译文
+      description: 把网页上现在的译文抄下来
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题在哪
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议译法（可空）
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 依据
+      description: 词典名与条目、原书汉文本、平行文本出处等
+    validations:
+      required: true

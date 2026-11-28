@@ -1,0 +1,31 @@
+name: 新课建议
+description: 推荐一篇新课文（清代原典或自拟）
+title: "【新课】"
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 课型
+      options:
+        - 对话篇
+        - 档案篇
+        - 词表补条
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 出处
+      description: 书名、版本、录文来源；原典须为公有领域或开放许可，自拟请注明“自拟”
+    validations:
+      required: true
+  - type: textarea
+    id: intro
+    attributes:
+      label: 内容简介与难度
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: 其他说明（可空）

@@ -1,0 +1,37 @@
+name: 转写勘误
+description: 满文转写有误（拼写不对、与原书不符等）
+title: "【勘误】"
+body:
+  - type: input
+    id: location
+    attributes:
+      label: 位置
+      description: 哪一篇、哪一课、第几句（网页上每句左上角有编号）
+      placeholder: 例：对话篇 第5课 5-9句
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: 现在的转写
+      description: 把网页上现在的写法抄下来
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题在哪
+    validations:
+      required: true
+  - type: input
+    id: suggestion
+    attributes:
+      label: 建议改法（可空）
+      description: 请按穆麟德转写写
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 依据
+      description: 词典名与条目、原书版本与页码或页影、平行文本出处等
+    validations:
+      required: true

@@ -1,0 +1,35 @@
+name: 待核核对
+description: 认领《待核清单》里的一条，给出核对结论
+title: "【待核核对】"
+body:
+  - type: input
+    id: code
+    attributes:
+      label: 待核编号
+      description: 《待核清单》或总览 Issue（#1、#2、#3）里的编号
+      placeholder: 例：对-03
+    validations:
+      required: true
+  - type: dropdown
+    id: conclusion
+    attributes:
+      label: 核对结论
+      options:
+        - 转写应改
+        - 译文应改
+        - 原文如此、可保留
+        - 证据不足、仍待核
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 依据
+      description: 词典名与条目、原书版本与页码或页影、平行文本出处等
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议改法（可空）
+      description: 若结论是应改，请写出改法（转写请按穆麟德体系）

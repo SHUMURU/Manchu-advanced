@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先看《待核清单》
+    url: https://github.com/SHUMURU/Manchu-advanced/blob/main/待核清单.md
+    about: 119 条待核已逐条编号，先在这里找到要核对的条目
+  - name: 在线阅读本站
+    url: https://shumuru.github.io/Manchu-advanced/
+    about: 课文网页版，提 Issue 前先在网页上确认位置和句号
