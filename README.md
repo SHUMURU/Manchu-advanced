@@ -9,34 +9,14 @@
 - **词表篇**（`vocab/`）：分 9 个主题，共 7465 条（不重复的有 7346 条）。支持转写、无附加符号的转写、汉字三种搜索方式。
 - **语法速查**（`grammar.html`），以及**资料来源与许可**（`sources.html`）。
 
-## 本地预览
+## 本地预览（可选）
 
 ```bash
-cd manchu-advanced
-python3 -m http.server 8000
+git clone https://github.com/SHUMURU/Manchu-advanced.git
+cd Manchu-advanced && python3 -m http.server 8000
 # 浏览器打开 http://localhost:8000
 ```
-直接双击 `index.html` 也能看。不过有的浏览器在 file:// 下会限制本地字体，建议用上面的方法。
-
-## 部署到 GitHub Pages（浏览器操作，不用命令行）
-
-1. 登录 GitHub，点右上角 **+ → New repository**。名字随意，比如 `manchu-advanced`；选 **Public**（免费账号的 Pages 需要公开仓库）；然后点 **Create repository**。
-2. 在新仓库页面点 **uploading an existing file**（或者 **Add file → Upload files**）。
-3. 解压 `manchu-advanced.zip`，把**里面的全部内容**拖进上传框：`index.html`、`assets/`、`dialogue/`、`archive/`、`vocab/` 等，`.nojekyll` 也要带上。注意不要把外层文件夹本身拖进去，`index.html` 必须在仓库根目录。拖完点 **Commit changes**。
-4. 打开仓库的 **Settings → Pages**。在 **Build and deployment → Source** 里选 **Deploy from a branch**，Branch 选 **main**，文件夹选 **/ (root)**，然后 **Save**。
-5. 等 1–2 分钟，刷新这个页面，顶部会出现网址，形如 `https://<用户名>.github.io/manchu-advanced/`。在 iPhone 的 Safari 里打开后，可以“添加到主屏幕”。
-
-要更新内容时，重复第 2–3 步上传，覆盖同名文件即可。
-
-### 用命令行（可选）
-```bash
-cd manchu-advanced
-git init && git add . && git commit -m "init"
-git branch -M main
-git remote add origin https://github.com/<用户名>/manchu-advanced.git
-git push -u origin main
-```
-之后照第 4 步打开 Pages。
+推送到 `main` 分支后，GitHub Pages 会自动更新网站。
 
 ## 内容来源
 
